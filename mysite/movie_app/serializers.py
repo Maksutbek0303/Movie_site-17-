@@ -4,6 +4,15 @@ from .models import (UserProfile, Country, Director, Actor,
 from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth import authenticate
+from django.conf import settings
+import os
+import joblib
+
+model_path = os.path.join(settings.BASE_DIR, 'model.pkl')
+model = joblib.load(model_path)
+
+vec_path = os.path.join(settings.BASE_DIR, 'vec.pkl')
+vec = joblib.load(vec_path)
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -158,10 +167,15 @@ class MomentsSerializer(serializers.ModelSerializer):
 
 class RatingSerializer(serializers.ModelSerializer):
     user = UserProfileSerializer()
+    check_comments = serializers.SerializerMethodField()
 
     class Meta:
         model = Rating
-        fields = ['user', 'parent', 'stars', 'text', 'created_date']
+        fields = ['user', 'parent', 'stars', 'text', 'check_comments','created_date',
+                  ]
+
+    def get_check_comments(self, obj):
+        return model.predict(vec.transform([obj.text]))
 
 
 class MovieDetailSerializer(serializers.ModelSerializer):

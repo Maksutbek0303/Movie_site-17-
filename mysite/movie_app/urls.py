@@ -7,10 +7,7 @@ from django.urls import path, include
 
 
 
-
-
-
-router = routers.DefaultRouter()
+router = routers.SimpleRouter()
 router.register(r'user', UserProfileViewSet,)
 router.register('rating', RatingViewSet)
 router.register(r'favorite', FavoriteViewSet)

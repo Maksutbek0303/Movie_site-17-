@@ -107,14 +107,14 @@ class MovieListView(generics.ListAPIView):
     filterset_fields = ['country', 'year', 'genre', 'status_movie', 'actor', 'director']
     search_fields = ['movie_name']
     ordering_fields = ['year']
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
 
 
 class MovieDetailView(generics.RetrieveAPIView):
     queryset = Movie.objects.all()
     serializer_class = MovieDetailSerializer
-    permission_classes = [CheckStatus]
+    #permission_classes = [CheckStatus]
 
 
 class RatingViewSet(viewsets.ModelViewSet):
